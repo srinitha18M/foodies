@@ -1,0 +1,44 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  background-color: #0c0c0b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  gap: 40px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 15px;
+}
+
+.navbar a:hover {
+  background-color: orange;
+  color: white;
+  border-radius: 5px;
+}
+.app{
+  position: relative;
+  left: -20px;
+}
+#root{
+  width: 100%;
+  margin-left: -25px;
+  overflow-x: hidden;
+}
+.brand-logo{
+  color:blanchedalmond;
+  margin-left: 0;
+  margin-right: auto;
+  text-align:left;
+}
