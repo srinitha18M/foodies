@@ -1,8 +1,10 @@
 
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { addToCart } from "./CartSlice";
-
+import { addToCart, clearCart, decrementQuantity, incrementQuantity, removeFromCart } from "./CartSlice";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import './Cart.css';
 function Cart() {
 
     const cartItems = useSelector(state => state.cart);
@@ -25,106 +27,105 @@ function Cart() {
     );
 
     return (
-        <div style={{
-            textAlign: "center",
-            backgroundColor: "#080808",
-            minHeight: "100vh",
-            padding: "30px",
-            color: "white"
-        }}>
+        <div className="cart-container">
 
-            <h1 style={{ color: "gold" }}>My Cart 🛒</h1>
+            <h1 className="cart-title">My Cart 🛒</h1>
 
-            <div style={{
-                display: "flex",
-                justifyContent: "center",
-                flexWrap: "wrap",
-                gap: "20px"
-            }}>
+           
+
+            <div className="cart-items">
+                 <ToastContainer position="top-right" autoClose={5000} />
+                 <button className="clear-cart-btn"
+                            onClick={() => {
+                                dispatch(clearCart());
+                                toast.info(
+                                    `Cart cleared successfully!`
+                                );
+                            }}
+                        >
+                            Clear Cart
+                        </button>
 
                 {cartItems.map((item, index) => (
 
-                    <div key={item.id || index} style={{
-                        width: "250px",
-                        padding: "15px",
-                        backgroundColor: "#171717",
-                        border: "1px solid gold",
-                        borderRadius: "12px",
-                        color: "white"
-                    }}>
+                    <div className="cart-card" key={item.id || index}>
 
                         <img
                             src={item.image}
                             alt={item.name}
-                            style={{
-                                width: "100%",
-                                height: "150px",
-                                objectFit: "cover",
-                                borderRadius: "8px"
-                            }}
+                            className="cart-image"
                         />
 
                         <h2>{item.name}</h2>
 
-                        <h3 style={{ color: "gold" }}>
+                        <h3 className="cart-price">
                             Price: ₹{item.price}
                         </h3>
 
-                        <p>
-                            Quantity: {item.quantity}
-                        </p>
+                        <p>Quantity: {item.quantity}</p>
 
                         <button
+                            className="add-btn"
                             onClick={() => dispatch(addToCart(item))}
                         >
                             Add +
                         </button>
 
-                        <h3 style={{ color: "gold" }}>
+                        <button
+                            className="remove-btn"
+                            onClick={() => {
+                                dispatch(removeFromCart(item));
+                                toast.error(
+                                    `Product ${item.name} removed from cart successfully!`
+                                );
+                            }}
+                        >
+                            Remove
+                        </button>
+                         
+                    
+                         <button
+                            className="decrement-btn"
+                            onClick={() => {
+                                dispatch(decrementQuantity(item));
+                                toast.info(
+                                    `Product ${item.name} quantity updated!`
+                                );
+                            }}
+                        >
+                            -1
+                        </button>
+                        <h3 className="cart-subtotal">
                             Subtotal: ₹{
-                                Number(String(item.price).replace(/[^\d.]/g, "")) *
-                                item.quantity
+                                Number(
+                                    String(item.price).replace(/[^\d.]/g, "")
+                                ) * item.quantity
                             }
                         </h3>
 
-                        <button>
-                            Remove
-                        </button>
-
                     </div>
+
                 ))}
 
             </div>
 
             {cartItems.length === 0 ? (
 
-                <h2 style={{ color: "white" }}>
+                <h2 className="empty-cart">
                     Your Cart is Empty!
                 </h2>
 
             ) : (
 
-                <div style={{
-                    marginTop: "35px",
-                    padding: "25px",
-                    border: "1px solid gold",
-                    borderRadius: "12px",
-                    backgroundColor: "#171717"
-                }}>
+                <div className="order-summary">
 
-                    <h2 style={{ color: "gold" }}>
-                        Order Summary
-                    </h2>
+                    <h2>Order Summary</h2>
 
-                    <h3 style={{ color: "white" }}>
+                    <h3>
                         Total Items: {totalItems}
                     </h3>
 
-                    <h1 style={{
-                        color: "white",
-                        fontSize: "30px",
-                        fontWeight: "bold"
-                    }}>
+                    <h1>
                         Total Price: ₹{totalPrice}
                     </h1>
 

@@ -36,7 +36,7 @@ let dispatch = useDispatch();
 
   return (
     <div className="nonveg-container">
-     <ToastContainer position="bottom-center" autoClose={2000} />
+     <ToastContainer position="top-right" autoClose={2000} />
       {/* HEADER */}
 
       <header className="nonveg-header">

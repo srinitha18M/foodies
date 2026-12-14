@@ -32,7 +32,7 @@ function Veg() {
 let dispatch = useDispatch();
 return (
     <div className="veg-container">
-     <ToastContainer position="bottom-center" autoClose={2000} />
+     <ToastContainer position="top-right" autoClose={2000} />
       <header className="veg-header">
         <p>PREMIUM VEGETARIAN COLLECTION</p>
         <div className="gold-line"></div>

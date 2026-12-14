@@ -36,7 +36,7 @@ function Desserts() {
 
   return (
     <div className="dessert-container">
-    <ToastContainer position="bottom-center" autoClose={2000} />
+    <ToastContainer position="top-right" autoClose={2000} />
       {/* HEADER */}
 
       <header className="dessert-header">

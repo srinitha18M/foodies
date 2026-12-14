@@ -42,7 +42,7 @@ function Home() {
   let dispatch = useDispatch();
   return (
     <div className="home-container">
-    <ToastContainer position="bottom-center" autoClose={2000} />
+    <ToastContainer position="top-right" autoClose={2000} />
       {/* HERO SECTION */}
 
       <section className="home-hero">
