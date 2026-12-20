@@ -17,6 +17,7 @@ import "./App.css";
 import Aboutus from "./Aboutus";
 import Cart from "./Cart";
 import { useSelector } from "react-redux";
+import CoolDrinks from "./CoolDrinks";
 
 function App() {
   let CartItems = useSelector(globalState => globalState.cart);
@@ -31,6 +32,7 @@ function App() {
           <Link to="/veg">Veg</Link>
           <Link to="/nonveg">Non-Veg</Link>
           <Link to="/desserts">Desserts</Link>
+          <Link to="/CoolDrinks">Cool Drinks</Link>
           <Link to='/cart'>Cart {CartItems.length}</Link>
           <Link to="/aboutus">About Us</Link>
         </nav>
@@ -41,6 +43,7 @@ function App() {
           <Route path="/veg" element={<Veg />} />
           <Route path="/nonveg" element={<Nonveg />} />
           <Route path="/desserts" element={<Desserts />} />
+          <Route path="/CoolDrinks" element={<CoolDrinks />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/aboutus" element={<Aboutus />} />
         </Routes>

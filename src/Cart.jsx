@@ -4,12 +4,12 @@ import { useSelector, useDispatch } from "react-redux";
 import { addToCart, clearCart, decrementQuantity, incrementQuantity, removeFromCart } from "./CartSlice";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import './Cart.css';
+import QRCode from "react-qr-code";
 function Cart() {
 
     const cartItems = useSelector(state => state.cart);
     const dispatch = useDispatch();
-
+    let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
     const totalItems = cartItems.reduce(
         (total, item) => total + item.quantity,
         0
@@ -68,7 +68,7 @@ function Cart() {
                             className="add-btn"
                             onClick={() => dispatch(addToCart(item))}
                         >
-                            Add +
+                            +
                         </button>
 
                         <button
@@ -106,8 +106,9 @@ function Cart() {
                     </div>
 
                 ))}
-
-            </div>
+               <h1>The total Amount {totalAmount} </h1>
+               <QRCode value = {`upi://pay?pa=9010929510@ybl&pn=LahariStore&am=${totalAmount.toFixed(2)}&cu=INR`} />
+               </div>
 
             {cartItems.length === 0 ? (
 

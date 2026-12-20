@@ -46,9 +46,6 @@ let dispatch = useDispatch();
         </p>
 
         <div className="nonveg-line"></div>
-
-        <h2>Our Non-Veg Menu</h2>
-
         <p className="nonveg-subtitle">
           Authentic Spices • Fresh Ingredients • Royal Taste
         </p>

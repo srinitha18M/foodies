@@ -47,8 +47,6 @@ function Desserts() {
 
         <div className="dessert-line"></div>
 
-        <h2>Our Desserts Menu</h2>
-
         <p className="dessert-subtitle">
           Sweet Moments • Rich Flavours • Royal Experience
         </p>

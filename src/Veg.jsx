@@ -4,11 +4,12 @@ import './Veg.css';
 import { addToCart } from './CartSlice';
 import { useDispatch } from 'react-redux';
 import { toast, ToastContainer } from 'react-toastify';
+import './Cart.css';
 
 function Veg() {
 
   const vegItems = [
-    { id: 1, name: 'Paneer Butter Masala', price: 220, image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500' },
+    { id: 1, name: 'Paneer Butter Masala', price: 1, image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500' },
     { id: 2, name: 'Veg Biryani', price: 180, image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500' },
     { id: 3, name: 'Masala Dosa', price: 100, image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=500' },
     { id: 4, name: 'Veg Fried Rice', price: 150, image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500' },
@@ -36,7 +37,6 @@ return (
       <header className="veg-header">
         <p>PREMIUM VEGETARIAN COLLECTION</p>
         <div className="gold-line"></div>
-        <h2>Our Veg Menu</h2>
         <p className="subtitle">
           Fresh Ingredients • Authentic Flavours • Royal Taste
         </p>
