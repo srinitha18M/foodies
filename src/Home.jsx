@@ -1,17 +1,30 @@
 
 import React from 'react';
+// Import CSS file for styling the Home page
 import './Home.css';
+
+// Import toast to show success messages and ToastContainer to display them
 import { toast, ToastContainer } from 'react-toastify';
+
+// Import useDispatch to send actions to Redux
 import { useDispatch } from 'react-redux';
+
+// Import addToCart action from CartSlice
 import { addToCart } from './CartSlice';
 
 function Home() {
+
+  // useDispatch helps to send data to the Redux store
   const dispatch = useDispatch();
 
+  // Array that stores all food categories and their food items
   const foodCategories = [
     {
+      // First food category
       title: 'VEG DELIGHTS',
       subtitle: 'Fresh, flavourful and purely vegetarian',
+
+      // List of vegetarian food items
       items: [
         {
           id: 11,
@@ -45,9 +58,13 @@ function Home() {
         }
       ]
     },
+
     {
+      // Second food category
       title: 'NON-VEG SPECIALS',
       subtitle: 'Rich taste and unforgettable flavours',
+
+      // List of non-vegetarian food items
       items: [
         {
           id: 16,
@@ -81,9 +98,13 @@ function Home() {
         }
       ]
     },
+
     {
+      // Third food category
       title: 'ROYAL DESSERTS',
       subtitle: 'Sweet endings for beautiful moments',
+
+      // List of dessert items
       items: [
         {
           id: 6,
@@ -117,9 +138,13 @@ function Home() {
         }
       ]
     },
+
     {
+      // Fourth food category
       title: 'COOL DRINKS',
       subtitle: 'Refresh yourself with every sip',
+
+      // List of cool drinks
       items: [
         {
           id: 21,
@@ -155,104 +180,151 @@ function Home() {
     }
   ];
 
+  // Function to add the selected food item to the cart
   const handleAddToCart = (item) => {
+
+    // Send the selected item to Redux using dispatch
     dispatch(addToCart(item));
+
+    // Show a success message after adding the item
     toast.success(`${item.name} added to cart successfully!`);
   };
 
   return (
     <div className="home-container">
 
+      {/* ToastContainer displays messages at the top-right corner */}
+      {/* autoClose closes the message after 2 seconds */}
+      {/* theme dark gives the message a dark style */}
       <ToastContainer
         position="top-right"
         autoClose={2000}
         theme="dark"
       />
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION - Displays the main welcome content */}
 
       <section className="home-hero">
 
+        {/* Displays the welcome message */}
         <p className="hero-top">✦ WELCOME TO FOODIE ✦</p>
 
+        {/* Main heading of the website */}
+        {/* span is used to style the word Royal separately */}
         <h1>
           Taste The <span>Royal</span> Flavours
         </h1>
 
+        {/* Short description about the restaurant */}
         <p className="hero-description">
           Experience luxury dining with delicious food,
           fresh ingredients and unforgettable flavours.
         </p>
 
+        {/* Displays a decorative line */}
         <div className="hero-line"></div>
 
+        {/* Displays the menu heading */}
         <h2>OUR EXCLUSIVE MENU</h2>
 
+        {/* Displays a subtitle below the menu heading */}
         <p className="hero-subtitle">
           Crafted With Passion • Served With Love
         </p>
 
       </section>
 
-      {/* FOOD CATEGORIES */}
+      {/* FOOD CATEGORIES SECTION */}
 
       <main className="menu-container">
 
+        {/* map() goes through each food category one by one */}
+        {/* category represents the current food category */}
         {foodCategories.map((category) => (
 
+          // Displays one section for each food category
+          // key gives each category a unique identification
           <section className="food-section" key={category.title}>
+
+            {/* CATEGORY HEADING SECTION */}
 
             <div className="section-heading">
 
+              {/* Displays a line before the category heading */}
               <span className="heading-line"></span>
 
+              {/* Displays the category name */}
               <h2>{category.title}</h2>
 
+              {/* Displays a line after the category heading */}
               <span className="heading-line"></span>
 
+              {/* Displays the category description */}
               <p>{category.subtitle}</p>
 
             </div>
 
+            {/* FOOD CARDS SECTION */}
+
             <div className="home-grid">
 
+              {/* map() goes through all items in the current category */}
+              {/* item represents one food item */}
               {category.items.map((item) => (
 
+                // Creates a separate card for each food item
                 <div className="home-card" key={item.id}>
+
+                  {/* FOOD IMAGE SECTION */}
 
                   <div className="home-image">
 
+                    {/* Displays the food image using its image URL */}
+                    {/* alt displays the food name if the image cannot load */}
                     <img
                       src={item.image}
                       alt={item.name}
                     />
 
+                    {/* Displays PREMIUM label on the image */}
                     <span className="food-label">
                       PREMIUM
                     </span>
 
                   </div>
 
+                  {/* FOOD DETAILS SECTION */}
+
                   <div className="home-card-details">
 
+                    {/* Displays the food item name */}
                     <h3>{item.name}</h3>
 
+                    {/* Displays five star rating symbols */}
                     <div className="home-rating">
                       ★★★★★
                     </div>
 
+                    {/* Displays food price and status */}
                     <div className="home-card-bottom">
 
+                      {/* Displays the food price with rupee symbol */}
                       <h4>₹{item.price}</h4>
 
+                      {/* Displays the food freshness message */}
                       <span className="item-status">
                         Fresh & Delicious
                       </span>
 
                     </div>
 
+                    {/* ADD TO CART BUTTON */}
+
                     <button
                       className="add-to-cart-btn"
+
+                      // Calls handleAddToCart function when the button is clicked
+                      // Passes the selected food item to the function
                       onClick={() => handleAddToCart(item)}
                     >
                       + Add to Cart
@@ -272,16 +344,19 @@ function Home() {
 
       </main>
 
-      {/* FOOTER */}
+      {/* FOOTER SECTION */}
 
       <footer className="home-footer">
 
+        {/* Displays the restaurant name */}
         <h2>✦ FOODIE ✦</h2>
 
+        {/* Displays the restaurant tagline */}
         <p>
           Good Food • Great Taste • Royal Experience
         </p>
 
+        {/* Displays the copyright information */}
         <span>© 2026 FOODIE. ALL RIGHTS RESERVED.</span>
 
       </footer>
@@ -290,4 +365,5 @@ function Home() {
   );
 }
 
+// Export Home component so it can be used in other files
 export default Home;

@@ -1,14 +1,23 @@
 
 import React from 'react';
 import './CoolDrinks.css';
+
+// Import toast and ToastContainer to display success messages
 import { toast, ToastContainer } from 'react-toastify';
+
+// Import addToCart action from Redux CartSlice
 import { addToCart } from './CartSlice';
+
+// Import useDispatch to send actions to the Redux store
 import { useDispatch } from 'react-redux';
 
 function CoolDrinks() {
 
+  // useDispatch is used to dispatch actions to the Redux store
   const dispatch = useDispatch();
 
+  // Array containing all cool drink details
+  // Each item has a unique id, name, price and image
   const coolDrinkItems = [
     {
       id: 101,
@@ -135,60 +144,88 @@ function CoolDrinks() {
   return (
     <div className="cooldrinks-container">
 
+      {/* ToastContainer displays notification messages on the screen */}
+      {/* position sets the notification location and autoClose sets its closing time */}
       <ToastContainer position="top-right" autoClose={2000} />
 
-      {/* HEADER */}
+      {/* HEADER SECTION */}
 
       <header className="cooldrinks-header">
 
+        {/* Displays the main heading above the drinks collection */}
         <p className="cooldrinks-top">
           PREMIUM REFRESHMENT COLLECTION
         </p>
 
+        {/* Displays a decorative horizontal line */}
         <div className="cooldrinks-line"></div>
 
+        {/* Displays a subtitle describing the drinks */}
         <p className="cooldrinks-subtitle">
           Fresh Flavours • Chilled Drinks • Ultimate Refreshment
         </p>
 
       </header>
 
-      {/* DRINK CARDS */}
+      {/* DRINK CARDS SECTION */}
 
       <div className="cooldrinks-grid">
 
+        {/* map() iterates through the coolDrinkItems array */}
+        {/* For every item, it creates one drink card */}
         {coolDrinkItems.map(item => (
 
+          // key uniquely identifies each drink card in React
           <div className="cooldrinks-card" key={item.id}>
+
+            {/* IMAGE SECTION */}
 
             <div className="cooldrinks-image">
 
+              {/* Displays the drink image using its image URL */}
+              {/* alt provides alternative text for the image */}
               <img src={item.image} alt={item.name} />
 
+              {/* Displays a label on the drink image */}
               <span className="cooldrinks-tag">
                 COOL DRINK
               </span>
 
             </div>
 
+            {/* DRINK DETAILS SECTION */}
+
             <div className="cooldrinks-details">
 
+              {/* Displays the drink name dynamically */}
               <h3>{item.name}</h3>
 
+              {/* Displays five star rating symbols */}
               <div className="cooldrinks-rating">
                 ★★★★★
               </div>
 
+              {/* Contains the drink price and related details */}
               <div className="cooldrinks-bottom">
 
+                {/* Displays the drink price with rupee symbol */}
                 <h4>₹{item.price}</h4>
 
               </div>
 
+              {/* ADD TO CART BUTTON */}
+
               <button
                 className="cooldrinks-cart-btn"
+
+                // onClick executes when the user clicks Add to Cart
                 onClick={() => {
+
+                  // dispatch sends the addToCart action to Redux
+                  // item contains the selected drink details
                   dispatch(addToCart(item));
+
+                  // Displays a success notification after adding the drink
                   toast.success(
                     `${item.name} added to cart successfully!`
                   );
@@ -205,10 +242,11 @@ function CoolDrinks() {
 
       </div>
 
-      {/* FOOTER */}
+      {/* FOOTER SECTION */}
 
       <footer className="cooldrinks-footer">
 
+        {/* Displays the footer message at the bottom of the page */}
         <span>
           Refresh Your Moments With Our Delicious Cool Drinks
         </span>
@@ -219,4 +257,5 @@ function CoolDrinks() {
   );
 }
 
+// Export the component so it can be imported and used in other components
 export default CoolDrinks;

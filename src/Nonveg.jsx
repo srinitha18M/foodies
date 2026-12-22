@@ -1,14 +1,26 @@
 
 import React, { useState } from 'react';
+
+// Import CSS file for styling the Nonveg page
 import './Nonveg.css';
+
+// Import toast message and ToastContainer
 import { toast, ToastContainer } from 'react-toastify';
+
+// Import addToCart action from CartSlice
 import { addToCart } from './CartSlice';
+
+// Import useDispatch to send actions to Redux store
 import { useDispatch } from 'react-redux';
 
+// Nonveg component starts here
 function Nonveg() {
 
+  // Create a cart state with an empty array as initial value
   const [cart, setCart] = useState([]);
 
+  // Array containing all non-vegetarian food items
+  // Each item contains id, name, price and image
   const nonVegItems = [
     { id: 1, name: 'Chicken Biryani', price: 250, image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500' },
     { id: 2, name: 'Butter Chicken', price: 280, image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500' },
@@ -32,81 +44,106 @@ function Nonveg() {
     { id: 20, name: 'Grilled Chicken', price: 300, image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500' }
   ];
 
-let dispatch = useDispatch();
+  // useDispatch is used to send actions to Redux store
+  let dispatch = useDispatch();
 
   return (
-    <div className="nonveg-container">
-     <ToastContainer position="top-right" autoClose={2000} />
-      {/* HEADER */}
 
+    // Main container for the Nonveg page
+    <div className="nonveg-container">
+
+      {/* Display success notification when food is added to cart */}
+      <ToastContainer position="top-right" autoClose={2000} />
+
+      {/* Header section starts here */}
       <header className="nonveg-header">
 
+        {/* Display page heading */}
         <p className="nonveg-top">
           PREMIUM NON-VEGETARIAN COLLECTION
         </p>
 
+        {/* Display decorative line */}
         <div className="nonveg-line"></div>
+
+        {/* Display subtitle */}
         <p className="nonveg-subtitle">
           Authentic Spices • Fresh Ingredients • Royal Taste
         </p>
 
       </header>
+      {/* Header section ends here */}
 
-      {/* FOOD CARDS */}
-
+      {/* Food cards section starts here */}
       <div className="nonveg-grid">
 
+        {/* map() displays every food item from the nonVegItems array */}
         {nonVegItems.map(item => (
 
+          // Create one card for each food item
+          // key={item.id} gives each card a unique key
           <div className="nonveg-card" key={item.id}>
 
+            {/* Food image section */}
             <div className="nonveg-image">
 
+              {/* Display food image and food name */}
               <img src={item.image} alt={item.name} />
 
+              {/* Display NON VEG label */}
               <span className="nonveg-tag">
                 NON VEG
               </span>
 
             </div>
 
+            {/* Food details section */}
             <div className="nonveg-details">
 
+              {/* Display food name */}
               <h3>{item.name}</h3>
 
+              {/* Display five-star rating */}
               <div className="nonveg-rating">
                 ★★★★★
               </div>
 
+              {/* Display food price */}
               <div className="nonveg-bottom">
 
                 <h4>₹{item.price}</h4>
 
               </div>
-            
-             <button className="add-to-cart-btn" onClick={() => {dispatch(addToCart(item));
+
+              {/* Add to Cart button */}
+              {/* When clicked, selected food is added to Redux cart */}
+              {/* toast.success() displays a success message */}
+              <button className="add-to-cart-btn" onClick={() => {dispatch(addToCart(item));
                                toast.success(`${item.name} added to cart successfully!`);}}>  
-                                     +	Add to Cart  
+                                     + Add to Cart  
                           </button>
+
+            </div>
           </div>
-        </div>
         ))}
 
       </div>
+      {/* Food cards section ends here */}
 
-      {/* FOOTER */}
-
+      {/* Footer section starts here */}
       <footer className="nonveg-footer">
 
-
+        {/* Display footer message */}
         <span>
           Experience The Royal Taste Of Non-Vegetarian Food
         </span>
 
       </footer>
+      {/* Footer section ends here */}
 
     </div>
   );
 }
 
+// Export Nonveg component so it can be used in App.jsx
 export default Nonveg;

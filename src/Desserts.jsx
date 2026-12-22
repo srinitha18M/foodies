@@ -1,14 +1,26 @@
 
 import React, { useState } from 'react';
+
+// Import CSS file for styling the Desserts page
 import './Desserts.css';
+
+// Import toast message and ToastContainer
 import { toast, ToastContainer } from 'react-toastify';
+
+// Import addToCart action from CartSlice
 import { addToCart } from './CartSlice';
+
+// Import useDispatch to send actions to Redux store
 import { useDispatch } from 'react-redux';
 
+// Desserts component starts here
 function Desserts() {
 
+  // Create cart state with an empty array as initial value
   const [cart, setCart] = useState([]);
 
+  // Array containing all dessert items
+  // Each item contains id, name, price and image
   const dessertItems = [
     { id: 1, name: 'Chocolate Cake', price: 180, image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500' },
     { id: 2, name: 'Vanilla Ice Cream', price: 100, image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500' },
@@ -32,64 +44,85 @@ function Desserts() {
     { id: 20, name: 'Ice Cream Sundae', price: 180, image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500' }
   ];
 
- let dispatch = useDispatch();
+  // useDispatch is used to send actions to Redux store
+  let dispatch = useDispatch();
 
   return (
-    <div className="dessert-container">
-    <ToastContainer position="top-right" autoClose={2000} />
-      {/* HEADER */}
 
+    // Main container for the Desserts page
+    <div className="dessert-container">
+
+      {/* Display notification when dessert is added to cart */}
+      <ToastContainer position="top-right" autoClose={2000} />
+
+      {/* Header section starts here */}
       <header className="dessert-header">
 
+        {/* Display page heading */}
         <p className="dessert-top">
           PREMIUM DESSERT COLLECTION
         </p>
 
+        {/* Display decorative line */}
         <div className="dessert-line"></div>
 
+        {/* Display subtitle */}
         <p className="dessert-subtitle">
           Sweet Moments • Rich Flavours • Royal Experience
         </p>
 
       </header>
 
-     
-      {/* DESSERT GRID */}
-
+      {/* Dessert grid section starts here */}
       <div className="dessert-grid">
 
+        {/* map() displays all dessert items from the array */}
         {dessertItems.map(item => (
 
+          // Create one card for each dessert
+          // key={item.id} gives each card a unique key
           <div className="dessert-card" key={item.id}>
 
+            {/* Dessert image section */}
             <div className="dessert-image">
 
+              {/* Display dessert image and name */}
               <img src={item.image} alt={item.name} />
 
+              {/* Display dessert category label */}
               <span className="dessert-tag">
                 SWEET SPECIAL
               </span>
 
             </div>
 
+            {/* Dessert details section */}
             <div className="dessert-details">
 
+              {/* Display dessert name */}
               <h3>{item.name}</h3>
 
+              {/* Display five-star rating */}
               <div className="dessert-rating">
                 ★★★★★
               </div>
 
+              {/* Display dessert price */}
               <div className="dessert-bottom">
 
                 <h4>₹{item.price}</h4>
 
-                
               </div>
-            <button className="add-to-cart-btn" onClick={() => {dispatch(addToCart(item));
+
+              {/* Add to Cart button */}
+              {/* dispatch() sends the selected dessert to Redux */}
+              {/* addToCart(item) adds the dessert to the cart */}
+              {/* toast.success() displays a success message */}
+              <button className="add-to-cart-btn" onClick={() => {dispatch(addToCart(item));
                  toast.success(`${item.name} added to cart successfully!`);}}>  
-                       +	Add to Cart  
-            </button>
+                       + Add to Cart  
+              </button>
+
             </div>
 
           </div>
@@ -97,20 +130,22 @@ function Desserts() {
         ))}
 
       </div>
+      {/* Dessert grid section ends here */}
 
-      {/* FOOTER */}
-
+      {/* Footer section starts here */}
       <footer className="dessert-footer">
 
-
+        {/* Display footer message */}
         <span>
           Sweet Moments Deserve A Royal Experience
         </span>
 
       </footer>
+      {/* Footer section ends here */}
 
     </div>
   );
 }
 
+// Export Desserts component so it can be used in App.jsx
 export default Desserts;

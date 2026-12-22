@@ -1,13 +1,26 @@
 
 import React, { useState } from 'react';
+
+// Import CSS file for styling the Veg page
 import './Veg.css';
+
+// Import addToCart action from CartSlice
 import { addToCart } from './CartSlice';
+
+// Import useDispatch to send actions to Redux store
 import { useDispatch } from 'react-redux';
+
+// Import toast message and ToastContainer
 import { toast, ToastContainer } from 'react-toastify';
+
+// Import CSS file for cart styling
 import './Cart.css';
 
+// Veg component starts here
 function Veg() {
 
+  // Array containing all vegetarian food items
+  // Each item has id, name, price and image
   const vegItems = [
     { id: 1, name: 'Paneer Butter Masala', price: 1, image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500' },
     { id: 2, name: 'Veg Biryani', price: 180, image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500' },
@@ -30,54 +43,97 @@ function Veg() {
     { id: 19, name: 'Mushroom Masala', price: 190, image: 'https://images.unsplash.com/photo-1505576633757-0ac1084af824?w=500' },
     { id: 20, name: 'Spring Rolls', price: 120, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500' }
   ];
-let dispatch = useDispatch();
-return (
+
+  // useDispatch is used to send actions to Redux store
+  let dispatch = useDispatch();
+
+  return (
+    // Main container for the Veg page
     <div className="veg-container">
-     <ToastContainer position="top-right" autoClose={2000} />
+
+      {/* Display success notification when food is added to cart */}
+      <ToastContainer position="top-right" autoClose={2000} />
+
+      {/* Header section starts here */}
       <header className="veg-header">
+
+        {/* Display vegetarian collection heading */}
         <p>PREMIUM VEGETARIAN COLLECTION</p>
+
+        {/* Decorative gold line */}
         <div className="gold-line"></div>
+
+        {/* Display subtitle */}
         <p className="subtitle">
           Fresh Ingredients • Authentic Flavours • Royal Taste
         </p>
       </header>
+      {/* Header section ends here */}
 
-  
+      {/* Display all vegetarian food items */}
       <div className="veg-grid">
+
+        {/* map() is used to display each food item from the array */}
         {vegItems.map(item => (
+
+          // Create one food card for each item
+          // key={item.id} gives a unique key to each card
           <div className="veg-card" key={item.id}>
 
+            {/* Food image section */}
             <div className="veg-image">
+
+              {/* Display food image and food name */}
               <img src={item.image} alt={item.name} />
+
+              {/* Display PURE VEG label */}
               <span className="veg-tag">PURE VEG</span>
             </div>
 
+            {/* Food details section */}
             <div className="veg-details">
+
+              {/* Display food name */}
               <h3>{item.name}</h3>
 
+              {/* Display five-star rating */}
               <div className="veg-rating">★★★★★</div>
 
+              {/* Display food price */}
               <div className="veg-bottom">
                 <h4>₹{item.price}</h4>
-
               </div>
 
-            <button className="add-to-cart-btn" onClick={() => {dispatch(addToCart(item));
-							 toast.success(`${item.name} added to cart successfully!`);}}>  
-	             +	Add to Cart
+              {/* Add to Cart button */}
+              <button className="add-to-cart-btn"
+
+                // When the button is clicked, add the selected item to Redux cart
+                // Display success message using toast
+                onClick={() => {dispatch(addToCart(item));
+                                                         toast.success(`${item.name} added to cart successfully!`);}}>  
+                     +        Add to Cart
               </button>
-              </div>
+
+            </div>
           </div>
         ))}
       </div>
+      {/* Food cards section ends here */}
 
+      {/* Footer section starts here */}
       <footer className="veg-footer">
+
+        {/* Display welcome message */}
         <p>✦ welcome foodie ✦</p>
+
+        {/* Display footer description */}
         <span>Experience The Royal Taste Of Vegetarian Food</span>
       </footer>
+      {/* Footer section ends here */}
 
     </div>
   );
 }
 
+// Export Veg component so it can be used in App.jsx
 export default Veg;
