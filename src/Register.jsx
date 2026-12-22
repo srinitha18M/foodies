@@ -1,9 +1,14 @@
 
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 // Import CSS file to style the Register page
 import "./Register.css";
 
 function Register() {
+
+  // Used to navigate from Register page to Login page
+  const navigate = useNavigate();
+
   // useForm is used to manage form data and validation
   const {
     register, // Connects input fields with React Hook Form
@@ -32,6 +37,9 @@ function Register() {
 
     // Clear all input fields after successful registration
     reset();
+
+    // Redirect the user to the Login page
+    navigate("/Login");
   };
 
   return (
@@ -45,7 +53,7 @@ function Register() {
 
         {/* User Name */}
         <input
-          type="text"// text format is used for user name input
+          type="text" // Text format is used for user name input
           placeholder="Enter User name"
           {...register("name", {
             // User name is mandatory
@@ -78,7 +86,7 @@ function Register() {
 
         {/* Password */}
         <input
-          type="password"//input type is set to password to hide the entered characters
+          type="password" // Hides the entered password characters
           placeholder="Enter Password"
           {...register("password", {
             // Password is mandatory
@@ -105,7 +113,7 @@ function Register() {
 
         {/* Email */}
         <input
-          type="email"//input type is set to email to validate the entered email format
+          type="email" // Validates the entered email format
           placeholder="Enter Email Address"
           {...register("email", {
             // Email is mandatory
@@ -126,7 +134,7 @@ function Register() {
 
         {/* Phone */}
         <input
-          type="tel"//input type is set to tel to validate the entered phone number format
+          type="tel" // Used for entering a phone number
           placeholder="Phone Number"
           {...register("phone", {
             // Phone number is mandatory
@@ -148,11 +156,10 @@ function Register() {
         {/* Button to submit the registration form */}
         <button type="submit">Register</button>
 
-        {/* Button to clear all form fields */}   
+        {/* Button to clear all form fields */}
         <button type="button" onClick={() => reset()}>
-            Reset
+          Reset
         </button>
-
       </form>
     </div>
   );
