@@ -1,142 +1,142 @@
 
-import React from "react"; 
+import React from "react";
 
-// Import useForm to handle form data and validation
+// Import useForm to handle login form data
 import { useForm } from "react-hook-form";
 
-// Import useNavigate to move from one page to another
+// Import useNavigate to move between pages
 import { useNavigate } from "react-router-dom";
 
-// Import CSS file to style the Login page
+// Import CSS file for login page styling
 import "./Login.css";
 
-function Login() {
+function Login({ setUser }) {
 
-  // useForm provides register, handleSubmit and reset functions
-  // register connects input fields with the form
-  // handleSubmit handles form submission
-  // reset clears all form fields
-  let { register, handleSubmit, reset } = useForm();
+  // useForm provides methods to manage form data
+  const { register, handleSubmit, reset } = useForm();
 
-  // useNavigate is used to navigate to different pages
-  let navigate = useNavigate();
+  // useNavigate is used for page navigation
+  const navigate = useNavigate();
 
-  // Function to check the entered login details
-  // loginData contains the email and password entered by the user
-  let loginLogics = (loginData) => {
+  // Function to check login details
+  const loginLogics = (loginData) => {
 
-    // Get registered user details from localStorage
-    // JSON.parse converts stored JSON data into JavaScript data
-    // If no users are available, an empty array is used
+    // Get registered users from local storage
+    // If no users are available, take an empty array
     const registeredUsers =
       JSON.parse(localStorage.getItem("users")) || [];
 
-    // find() checks whether the entered email and password match
-    // any registered user's email and password
+    // Check whether entered email and password match
+    // any registered user's details
     const validUser = registeredUsers.find(
       (user) =>
         user.email === loginData.email &&
         user.password === loginData.password
     );
 
-    // Checks whether the entered login details are correct
+    // Check whether the user details are valid
     if (validUser) {
 
-      // Store the logged-in user's details in localStorage
-      // JSON.stringify converts the user object into a string
+      // Save logged-in user details in local storage
       localStorage.setItem(
         "loggedInUser",
         JSON.stringify(validUser)
       );
 
-      // If login is successful, move to the veg page
-      navigate("/veg");
+      // Update navbar immediately with logged-in user details
+      setUser(validUser);
+
+      // Display login success message
+      alert("Login Successful!");
+
+      // Clear the login form fields
+      reset();
+
+      // Navigate to Home page after successful login
+      navigate("/home");
 
     } else {
 
-      // If email or password is incorrect, show an alert message
+      // Display error message if login details are incorrect
       alert("Invalid Email or Password!");
+
     }
   };
 
   return (
-    // Main container for the Login page
+
+    // Main container for login page
     <div className="login-page">
 
-      {/* Login form container */}
+      {/* Container for login form and content */}
       <div className="login-container">
 
-        {/* Displays the restaurant logo */}
+        {/* Website logo */}
         <h1 className="login-logo">FOODIE.</h1>
 
-        {/* Displays the welcome heading */}
+        {/* Login page heading */}
         <h2>Welcome Back!</h2>
 
-        {/* Displays a short login message */}
+        {/* Welcome message */}
         <p>Login to continue your food journey 🍔</p>
 
-        {/* Form submission calls handleSubmit first */}
-        {/* handleSubmit checks the form and then calls loginLogics */}
+        {/* Form to enter login details */}
+        {/* handleSubmit calls loginLogics when form is submitted */}
         <form onSubmit={handleSubmit(loginLogics)}>
 
-          {/* EMAIL INPUT SECTION */}
+          {/* Email input section */}
           <div className="input-group">
 
-            {/* Label for email input */}
+            {/* Email label */}
             <label>Email Address</label>
 
-            {/* Input field to enter email */}
+            {/* Input field for email */}
             <input
               type="email"
               placeholder="Enter your email"
-
-              // register connects this input with React Hook Form
-              // required: true makes the email field compulsory
               {...register("email", { required: true })}
             />
+
           </div>
 
-          {/* PASSWORD INPUT SECTION */}
+          {/* Password input section */}
           <div className="input-group">
 
-            {/* Label for password input */}
+            {/* Password label */}
             <label>Password</label>
 
-            {/* Input field to enter password */}
+            {/* Input field for password */}
             <input
               type="password"
               placeholder="Enter your password"
-
-              // register connects this input with React Hook Form
-              // required: true makes the password field compulsory
               {...register("password", { required: true })}
             />
+
           </div>
 
-          {/* LOGIN BUTTON */}
-          {/* type="submit" submits the form */}
+          {/* Button to submit login form */}
           <button type="submit" className="login-btn">
             LOGIN
           </button>
 
         </form>
 
-        {/* REGISTER SECTION */}
+        {/* Footer section for new users */}
         <p className="login-footer">
-
-          {/* Message for users who do not have an account */}
           Don't have an account?
 
-          {/* Clicking Register Here opens the Register page */}
+          {/* Clicking Register Here opens Register page */}
           <span onClick={() => navigate("/register")}>
-            {" "}Register Here
+            Register Here
           </span>
         </p>
 
       </div>
+
     </div>
+
   );
 }
 
-// Export Login component to use it in other files
+// Export Login component to use in other files
 export default Login;

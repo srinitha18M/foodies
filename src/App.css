@@ -42,3 +42,28 @@
   margin-right: auto;
   text-align:left;
 }
+
+
+/* Logout Button */
+.navbar button {
+  background-color: #d4a017;
+  color: black;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.navbar button:hover {
+  background-color: #f5c542;
+  transform: scale(1.05);
+}
+
+/* Click Effect */
+.navbar button:active {
+  transform: scale(0.95);
+}

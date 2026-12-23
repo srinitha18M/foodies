@@ -1,169 +1,95 @@
 
+import React from "react";
+
+// Import useForm to handle form data and validation
 import { useForm } from "react-hook-form";
+
+// Import useNavigate to move from one page to another
 import { useNavigate } from "react-router-dom";
-// Import CSS file to style the Register page
+
+// Import CSS file for styling
 import "./Register.css";
 
 function Register() {
 
-  // Used to navigate from Register page to Login page
-  const navigate = useNavigate();
+  // useForm provides methods to manage form
+  const { register, handleSubmit, reset } = useForm();
 
-  // useForm is used to manage form data and validation
-  const {
-    register, // Connects input fields with React Hook Form
-    handleSubmit, // Handles form submission
-    reset, // Clears all input fields after submission
-    formState: { errors } // Stores validation error messages
-  } = useForm({
-    mode: "onBlur" // Shows validation errors when we leave the input field
-  });
+  // useNavigate is used to navigate between pages
+  let navigate = useNavigate();
 
-  // Function that runs when the registration form is submitted successfully
+  // Function to execute registration logic
+  // userdata contains the details entered by the user
   let registerLogics = (userdata) => {
 
-    // Get the existing users from localStorage
+    // Get existing users from local storage
     // If no users are available, create an empty array
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Add the new user details to the users array
+    // Add new user details to the users array
     users.push(userdata);
 
-    // Convert the users array into a string and save it in localStorage
+    // Save updated users array in local storage
+    // JSON.stringify converts array into a string
     localStorage.setItem("users", JSON.stringify(users));
 
-    // Display a success message after registration
+    // Display registration success message
     alert("Registration successful!");
 
-    // Clear all input fields after successful registration
+    // Clear all form input fields
     reset();
 
-    // Redirect the user to the Login page
-    navigate("/Login");
+    // Navigate to Login page after registration
+    navigate("/login");
   };
 
   return (
-    <div className="register-container">
+    <>
+      {/* Form starts here */}
 
-      {/* Form submission is handled by handleSubmit */}
+      {/* handleSubmit validates and submits form data */}
       <form onSubmit={handleSubmit(registerLogics)}>
 
-        {/* Registration form heading */}
-        <h2>Registration Form</h2>
-
-        {/* User Name */}
+        {/* Input field for username */}
+        {/* register connects input with React Hook Form */}
         <input
-          type="text" // Text format is used for user name input
+          type="text"
           placeholder="Enter User name"
-          {...register("name", {
-            // User name is mandatory
-            required: "User name is required",
-
-            // User name must contain at least 3 characters
-            minLength: {
-              value: 3,
-              message: "Name must contain at least 3 characters"
-            },
-
-            // User name cannot contain more than 20 characters
-            maxLength: {
-              value: 20,
-              message: "Name cannot exceed 20 characters"
-            },
-
-            // Allows only alphabets and spaces
-            pattern: {
-              value: /^[A-Za-z ]+$/,
-              message: "Only alphabets are allowed"
-            }
-          })}
+          {...register("name", { required: true })}
         />
+        <br />
 
-        {/* Display user name validation error */}
-        {errors.name && (
-          <p className="error">{errors.name.message}</p>
-        )}
-
-        {/* Password */}
+        {/* Input field for password */}
         <input
-          type="password" // Hides the entered password characters
+          type="password"
           placeholder="Enter Password"
-          {...register("password", {
-            // Password is mandatory
-            required: "Password is required",
-
-            // Password must contain at least 6 characters
-            minLength: {
-              value: 6,
-              message: "Password must contain at least 6 characters"
-            },
-
-            // Password must contain at least one letter and one number
-            pattern: {
-              value: /^(?=.*[A-Za-z])(?=.*\d).+$/,
-              message: "Password must contain letters and numbers"
-            }
-          })}
+          {...register("password", { required: true })}
         />
+        <br />
 
-        {/* Display password validation error */}
-        {errors.password && (
-          <p className="error">{errors.password.message}</p>
-        )}
-
-        {/* Email */}
+        {/* Input field for email address */}
         <input
-          type="email" // Validates the entered email format
+          type="email"
           placeholder="Enter Email Address"
-          {...register("email", {
-            // Email is mandatory
-            required: "Email is required",
-
-            // Checks whether the entered email has a valid format
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter a valid email address"
-            }
-          })}
+          {...register("email", { required: true })}
         />
+        <br />
 
-        {/* Display email validation error */}
-        {errors.email && (
-          <p className="error">{errors.email.message}</p>
-        )}
-
-        {/* Phone */}
+        {/* Input field for phone number */}
         <input
-          type="tel" // Used for entering a phone number
+          type="number"
           placeholder="Phone Number"
-          {...register("phone", {
-            // Phone number is mandatory
-            required: "Phone number is required",
-
-            // Allows exactly 10 digits
-            pattern: {
-              value: /^[0-9]{10}$/,
-              message: "Enter a valid 10-digit phone number"
-            }
-          })}
+          {...register("phone", { required: true })}
         />
+        <br />
 
-        {/* Display phone number validation error */}
-        {errors.phone && (
-          <p className="error">{errors.phone.message}</p>
-        )}
-
-        {/* Button to submit the registration form */}
+        {/* Button to submit registration form */}
         <button type="submit">Register</button>
 
-        {/* Button to clear all form fields */}
-        <button type="button" onClick={() => reset()}>
-          Reset
-        </button>
       </form>
-    </div>
+    </>
   );
 }
 
-// Export Register component so it can be used in other files
+// Export Register component to use in other files
 export default Register;

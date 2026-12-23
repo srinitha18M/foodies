@@ -1,139 +1,166 @@
 
-import React from "react";
+import React, { useState } from "react";
 
-// Import required components from React Router
+// Import routing components from react-router-dom
 import {
   BrowserRouter,
   Routes,
   Route,
   Link,
-  Navigate
+  useNavigate
 } from "react-router-dom";
 
-// Import all the page components
+// Import CSS file
+import "./App.css";
+
+// Import all page components
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
 import Desserts from "./Desserts";
-import "./App.css";
-import Aboutus from "./Aboutus";
 import Cart from "./Cart";
-
-// Import useSelector to access Redux store data
-import { useSelector } from "react-redux";
-
-import CoolDrinks from "./CoolDrinks";
+import AboutUs from "./AboutUs";
 import Register from "./Register";
 import Login from "./Login";
+import Cooldrinks from "./CoolDrinks";
 
-function App() {
+// Import useSelector to access Redux store
+import { useSelector } from "react-redux";
+
+// Main application content
+function AppContent() {
 
   // Get cart items from Redux store
-  // globalState.cart contains all items added to the cart
-  let CartItems = useSelector(globalState => globalState.cart);
+  const cartItems = useSelector(state => state.cart);
 
-  // Get the currently logged-in user from local storage
-  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  // Used to navigate between pages
+  const navigate = useNavigate();
 
-  // Function to logout the user
-  let logoutLogics = () => {
+  // Store logged-in user details using useState
+  const [user, setUser] = useState(() => {
 
-    // Remove logged-in user details from local storage
+    // Get saved user details from localStorage
+    const savedUser = localStorage.getItem("loggedInUser");
+
+    // If user exists, convert JSON data into JavaScript object
+    // Otherwise, return null
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  // Function to perform logout operation
+  const logoutLogics = () => {
+
+    // Remove logged-in user details from localStorage
     localStorage.removeItem("loggedInUser");
 
-    // Refresh the page after logout
-    window.location.reload();
-  }
+    // Update user state to null
+    setUser(null);
+
+    // Navigate to login page
+    navigate("/login");
+  };
 
   return (
-    // BrowserRouter is used to enable navigation between pages
-    <BrowserRouter>
-      <div>
+    <div className="app">
 
-        {/* Navigation bar starts here */}
-        <nav className="navbar">
+      {/* Navigation bar */}
+      <nav className="navbar">
 
-          {/* Website logo and name */}
-          <h1 className="brand-logo">
-            ✦ FOODIE<span>.</span>
-          </h1>
+        {/* Website heading */}
+        <h2>☕ Cafe Delight</h2>
 
-          {/* Links to different pages */}
+        <div>
+
+          {/* Navigation links to different pages */}
           <Link to="/home">Home</Link>
           <Link to="/veg">Veg</Link>
           <Link to="/nonveg">Non-Veg</Link>
           <Link to="/desserts">Desserts</Link>
-          <Link to="/CoolDrinks">Cool Drinks</Link>
-
-          {/* Display cart link along with total number of items */}
-          <Link to='/cart'>Cart {CartItems.length}</Link>
-
-          {/* Link to About Us page */}
+          <Link to="/cooldrinks">Cool Drinks</Link>
           <Link to="/aboutus">About Us</Link>
 
-          {/* Check whether a user is logged in or not */}
+          {/* Display cart link with number of products */}
+          <Link to="/cart">
+            Cart ({cartItems.length})
+          </Link>
+
+          {/* Check whether a user is logged in */}
           {user ? (
-
-            // If user is logged in, display welcome message and logout button
             <>
-              {/* Display username using the email before @ symbol */}
-              <span>Welcome {user.email.substring(0, user.email.indexOf('@'))}</span>
+              {/* Display username from email */}
+              <span>
+                Welcome {user.email.split("@")[0]}
+              </span>
 
-              {/* Logout button calls logoutLogics function */}
-              <button onClick={logoutLogics}>Logout</button>
+              {/* Logout button */}
+              <button onClick={logoutLogics}>
+                Logout
+              </button>
             </>
-
           ) : (
-
-            // If user is not logged in, display Login link
-            <Link to="/login" className="nav-link">
-              <span>Login</span>
-            </Link>
+            // Display login link if user is not logged in
+            <Link to="/login">Login</Link>
           )}
 
-        </nav>
-        {/* Navigation bar ends here */}
+        </div>
 
-        {/* Routes define which component should display for each URL */}
-        <Routes>
+      </nav>
 
-          {/* Redirect the main URL to Home page */}
-          <Route path="/" element={<Navigate to="/home" />} />
+      {/* Routes are used to display different pages */}
+      <Routes>
 
-          {/* Home page */}
-          <Route path="/home" element={<Home />} />
+        {/* Home page route */}
+        <Route path="/home" element={<Home />} />
 
-          {/* Veg items page */}
-          <Route path="/veg" element={<Veg />} />
+        {/* Vegetarian food page route */}
+        <Route path="/veg" element={<Veg />} />
 
-          {/* Non-Veg items page */}
-          <Route path="/nonveg" element={<Nonveg />} />
+        {/* Non-vegetarian food page route */}
+        <Route path="/nonveg" element={<Nonveg />} />
 
-          {/* Desserts page */}
-          <Route path="/desserts" element={<Desserts />} />
+        {/* Desserts page route */}
+        <Route path="/desserts" element={<Desserts />} />
 
-          {/* Cool Drinks page */}
-          <Route path="/CoolDrinks" element={<CoolDrinks />} />
+        {/* About Us page route */}
+        <Route path="/aboutus" element={<AboutUs />} />
 
-          {/* Cart page */}
-          <Route path="/cart" element={<Cart />} />
+        {/* Registration page route */}
+        <Route path="/register" element={<Register />} />
 
-          {/* About Us page */}
-          <Route path="/aboutus" element={<Aboutus />} />
+        {/* Login page route and pass setUser as a prop */}
+        <Route
+          path="/login"
+          element={<Login setUser={setUser} />}
+        />
 
-          {/* Registration page */}
-          <Route path="/register" element={<Register />} />
+        {/* Cart page route */}
+        <Route path="/cart" element={<Cart />} />
 
-          {/* Login page */}
-          <Route path="/login" element={<Login />} />
+        {/* Cool Drinks page route */}
+        <Route path="/cooldrinks" element={<Cooldrinks />} />
 
-        </Routes>
-        {/* Routes section ends here */}
+        {/* Default route displays Login page */}
+        <Route
+          path="/"
+          element={<Login setUser={setUser} />}
+        />
 
-      </div>
+      </Routes>
+
+    </div>
+  );
+}
+
+// Main App component
+function App() {
+
+  return (
+    // BrowserRouter enables navigation between pages
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
 
-// Export App component so it can be used in other files
+// Export App component
 export default App;
