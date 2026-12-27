@@ -120,8 +120,8 @@ function Cart() {
                     cancelButtonText: "Close",
                     cancelButtonColor: "#ef4444",
 
-                    timer: 3000,
-                    timerProgressBar: true,
+                   // timer: 3000,
+                  //  timerProgressBar: true,
 
                 }).then((result) => {
 
