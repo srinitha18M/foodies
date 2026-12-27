@@ -16,7 +16,7 @@ import Veg from "./Veg";
 import Nonveg from "./Nonveg";
 import Desserts from "./Desserts";
 import Cart from "./Cart";
-import AboutUs from "./AboutUs";
+import Aboutus from "./Aboutus";
 import Register from "./Register";
 import Login from "./Login";
 import Cooldrinks from "./CoolDrinks";
@@ -90,7 +90,7 @@ function AppContent() {
         <Route path="/veg" element={<Veg />} />
         <Route path="/nonveg" element={<Nonveg />} />
         <Route path="/desserts" element={<Desserts />} />
-        <Route path="/aboutus" element={<AboutUs />} />
+        <Route path="/aboutus" element={<Aboutus />} />
         <Route path="/register" element={<Register />} />
 
         <Route
