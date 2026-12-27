@@ -1,69 +1,158 @@
 
+/* Reset Default Styles */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+/* Main Root */
+#root {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Main App */
+.app {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
 .navbar {
-  background-color: #0c0c0b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-  gap: 40px;
+    width: 100%;
+    background: #0c0c0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    gap: 20px;
+    border-bottom: 2px solid #d4af37;
 }
 
+/* FOODIE Logo */
+.brand-logo {
+    color: white;
+    font-size: 32px;
+    font-weight: 900;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 3px;
+    margin-right: auto;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Logo Dot */
+.brand-logo span {
+    color: #d4af37;
+}
+
+/* Navbar Links Container */
+.navbar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Navigation Links */
 .navbar a {
-  color: white;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-  padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: 0.3s ease;
 }
 
+/* Navigation Hover */
 .navbar a:hover {
-  background-color: orange;
-  color: white;
-  border-radius: 5px;
-}
-.app{
-  position: relative;
-  left: -20px;
-}
-#root{
-  width: 100%;
-  margin-left: -25px;
-  overflow-x: hidden;
-}
-.brand-logo{
-  color:blanchedalmond;
-  margin-left: 0;
-  margin-right: auto;
-  text-align:left;
+    background: #d4af37;
+    color: black;
+    border-radius: 6px;
 }
 
+/* Welcome Username */
+.navbar span {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;
+    white-space: nowrap;
+}
 
 /* Logout Button */
 .navbar button {
-  background-color: #d4a017;
-  color: black;
-  border: none;
-  padding: 10px 22px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s ease;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: black;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-/* Hover Effect */
+/* Logout Hover */
 .navbar button:hover {
-  background-color: #f5c542;
-  transform: scale(1.05);
+    background: #f5c542;
+    transform: scale(1.05);
 }
 
-/* Click Effect */
+/* Logout Click */
 .navbar button:active {
-  transform: scale(0.95);
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .brand-logo {
+        margin: 0 auto;
+        font-size: 29px;
+    }
+
+    .navbar div {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        padding: 12px;
+    }
+
+    .brand-logo {
+        font-size: 25px;
+    }
+
+    .navbar div {
+        gap: 5px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        padding: 7px 8px;
+    }
+
+    .navbar button {
+        padding: 8px 14px;
+    }
 }

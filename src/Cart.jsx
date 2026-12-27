@@ -1,158 +1,232 @@
 
-import React from "react";
+import React, { useState } from "react";
+
+// Import Link to navigate to Login page
+import { Link } from "react-router-dom";
 
 // useSelector is used to get cart data from Redux
 // useDispatch is used to send actions to Redux
 import { useSelector, useDispatch } from "react-redux";
 
 // Import cart functions from CartSlice
-import { addToCart, clearCart, decrementQuantity, incrementQuantity, removeFromCart } from "./CartSlice";
+import {
+    addToCart,
+    clearCart,
+    decrementQuantity,
+    removeFromCart
+} from "./CartSlice";
 
-// Import toast to show messages and ToastContainer to display them
+// Import toast notifications
 import { ToastContainer, toast } from "react-toastify";
-
-// Import CSS file for toast notifications
 import "react-toastify/dist/ReactToastify.css";
 
-// Import QRCode to generate a payment QR code
+// Import QRCode for payment
 import QRCode from "react-qr-code";
+
+// Import EmailJS, SweetAlert and Confetti
+import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
 
 function Cart() {
 
-    // useSelector gets all cart items from the Redux store
-    // state.cart refers to the cart data stored in Redux
+    // Get cart items from Redux store
     const cartItems = useSelector(state => state.cart);
 
-    // useDispatch helps to send actions to Redux
+    // Dispatch Redux actions
     const dispatch = useDispatch();
 
-    // reduce() calculates the total amount of all products
-    // It multiplies each product price by its quantity
-    let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
 
-    // reduce() calculates the total number of items in the cart
-    // It adds the quantity of every product
+    // Check whether the user is logged in
+    const isLoggedIn = Boolean(localStorage.getItem("loggedInUser"));
+
+    // Calculate total items
     const totalItems = cartItems.reduce(
         (total, item) => total + item.quantity,
         0
     );
 
-    // Calculates the total price of all cart items
+    // Calculate total price
     const totalPrice = cartItems.reduce(
         (total, item) => {
 
-            // Converts the price into a string and removes unwanted symbols
-            // Number() converts the result into a number
             const price = Number(
                 String(item.price).replace(/[^\d.]/g, "")
             );
 
-            // Adds the current product total to the previous total
             return total + (price * item.quantity);
         },
-        0 // Initial total value is zero
+        0
     );
 
+    // Calculate tax and platform fee
+    const Tax = totalPrice * 0.20;
+    const platformfee = totalPrice * 0.10;
+
+    // Calculate final amount
+    const totalAmount = totalPrice + Tax + platformfee;
+
+    // Store customer email
+    const [customerEmail, setCustomerEmail] = useState("");
+
+    // Generate order details
+    const templateParams = {
+        order_id: "ORDER" + Math.floor(100000 + Math.random() * 900000),
+
+        orders: cartItems.map((item) => ({
+            name: item.name,
+            price: (Number(String(item.price).replace(/[^\d.]/g, "")) * item.quantity).toFixed(2),
+            units: item.quantity,
+        })),
+
+        cost: {
+            platformfee: platformfee,
+            Tax: Tax,
+            total: totalAmount.toFixed(2),
+        },
+
+        email: customerEmail,
+    };
+
+    // Checkout function
+    let handleCheckout = () => {
+
+        if (!customerEmail || !customerEmail.includes("@")) {
+            toast.error("Please enter a valid email address!");
+            return;
+        }
+
+        emailjs
+            .send(
+                "service_i8paur6",
+                "template_2p3c9uu",
+                templateParams,
+                "J_xNwl6gZETuAbQZl"
+            )
+
+            .then(() => {
+
+                Swal.fire({
+
+                    icon: "success",
+                    title: "✅ Order Placed!",
+                    text: `Your order has been placed successfully.\nOrder ID: ${templateParams.order_id}`,
+
+                    showConfirmButton: true,
+                    confirmButtonText: "Track Order",
+                    confirmButtonColor: "#2563eb",
+
+                    showCancelButton: true,
+                    cancelButtonText: "Close",
+                    cancelButtonColor: "#ef4444",
+
+                    timer: 3000,
+                    timerProgressBar: true,
+
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        // Balloons from left side
+                        confetti({
+                            particleCount: 150,
+                            angle: 60,
+                            spread: 80,
+                            startVelocity: 45,
+                            origin: { x: 0, y: 0.7 },
+                            shapes: [
+                                confetti.shapeFromText({
+                                    text: "🎈",
+                                    scalar: 3
+                                })
+                            ],
+                        });
+
+                        // Balloons from right side
+                        confetti({
+                            particleCount: 150,
+                            angle: 120,
+                            spread: 80,
+                            startVelocity: 45,
+                            origin: { x: 1, y: 0.7 },
+                            shapes: [
+                                confetti.shapeFromText({
+                                    text: "🎈",
+                                    scalar: 3
+                                })
+                            ],
+                        });
+                    }
+                });
+
+            })
+
+            .catch((error) => {
+                console.error("Email sending failed:", error);
+                Swal.fire({
+                    icon: "error",
+                    title: "Email Not Sent!",
+                    text: "Please try again."
+                });
+            });
+    };
+
+
     return (
+
         <div className="cart-container">
 
-            {/* Displays the cart page heading */}
+            {/* Cart Heading */}
             <h1 className="cart-title">My Cart 🛒</h1>
-
-           
 
             <div className="cart-items">
 
-                 {/* Displays notification messages at the top-right corner */}
-                 {/* autoClose closes the notification after 5 seconds */}
-                 <ToastContainer position="top-right" autoClose={5000} />
+                <ToastContainer position="top-right" autoClose={5000} />
 
-                 {/* CLEAR CART BUTTON */}
+                {/* CLEAR CART BUTTON */}
+                <button
+                    className="clear-cart-btn"
+                    onClick={() => {
+                        dispatch(clearCart());
+                        toast.info("Cart cleared successfully!");
+                    }}
+                >
+                    Clear Cart
+                </button>
 
-                 <button className="clear-cart-btn"
-
-                            // Runs when the Clear Cart button is clicked
-                            onClick={() => {
-
-                                // clearCart() removes all products from the cart
-                                dispatch(clearCart());
-
-                                // Displays a message after clearing the cart
-                                toast.info(
-                                    `Cart cleared successfully!`
-                                );
-                            }}
-                        >
-                            Clear Cart
-                        </button>
-
-                {/* map() displays each product stored in the cart */}
+                {/* DISPLAY CART ITEMS */}
                 {cartItems.map((item, index) => (
 
-                    // Creates a separate card for each cart item
-                    // item.id is used as a unique key
-                    // index is used if item.id is not available
                     <div className="cart-card" key={item.id || index}>
 
-                        {/* Displays the product image */}
-                        {/* alt displays the product name if the image is unavailable */}
                         <img
                             src={item.image}
                             alt={item.name}
                             className="cart-image"
                         />
 
-                        {/* Displays the product name */}
                         <h2>{item.name}</h2>
 
-                        {/* Displays the price of one product */}
                         <h3 className="cart-price">
                             Price: ₹{item.price}
                         </h3>
 
-                        {/* Displays the quantity of the product */}
                         <p>Quantity: {item.quantity}</p>
 
                         {/* ADD BUTTON */}
-
                         <button
                             className="add-btn"
-
-                            // Increases the product quantity by adding the item again
                             onClick={() => dispatch(addToCart(item))}
                         >
-                            +
+                            +1
                         </button>
 
-                        {/* REMOVE BUTTON */}
-
+                        {/* DECREASE BUTTON */}
                         <button
-                            className="remove-btn"
-                            onClick={() => {
-
-                                // removeFromCart() removes the selected product from cart
-                                dispatch(removeFromCart(item));
-
-                                // Displays an error-style notification after removal
-                                toast.error(
-                                    `Product ${item.name} removed from cart successfully!`
-                                );
-                            }}
-                        >
-                            Remove
-                        </button>
-                         
-                    
-                         {/* DECREASE QUANTITY BUTTON */}
-
-                         <button
                             className="decrement-btn"
                             onClick={() => {
-
-                                // Decreases the quantity of the selected product
                                 dispatch(decrementQuantity(item));
 
-                                // Displays a message after updating the quantity
                                 toast.info(
                                     `Product ${item.name} quantity updated!`
                                 );
@@ -161,11 +235,22 @@ function Cart() {
                             -1
                         </button>
 
-                        {/* SUBTOTAL SECTION */}
+                        {/* REMOVE BUTTON */}
+                        <button
+                            className="remove-btn"
+                            onClick={() => {
+                                dispatch(removeFromCart(item));
 
+                                toast.error(
+                                    `Product ${item.name} removed from cart successfully!`
+                                );
+                            }}
+                        >
+                            Remove
+                        </button>
+
+                        {/* SUBTOTAL */}
                         <h3 className="cart-subtotal">
-
-                            {/* Calculates the price of one product multiplied by its quantity */}
                             Subtotal: ₹{
                                 Number(
                                     String(item.price).replace(/[^\d.]/g, "")
@@ -177,51 +262,126 @@ function Cart() {
 
                 ))}
 
-               {/* Displays the total amount of all products */}
-               <h1>The total Amount {totalAmount} </h1>
+            </div>
 
-               {/* Generates a QR code for UPI payment */}
-               {/* pa = UPI ID */}
-               {/* pn = Store name */}
-               {/* am = Total payment amount */}
-               {/* cu = Currency (Indian Rupees) */}
-               <QRCode value = {`upi://pay?pa=9010929510@ybl&pn=LahariStore&am=${totalAmount.toFixed(2)}&cu=INR`} />
 
-               </div>
-
-            {/* Checks whether the cart is empty or contains products */}
+            {/* EMPTY CART MESSAGE */}
             {cartItems.length === 0 ? (
 
-                // If cartItems.length is zero, display this message
                 <h2 className="empty-cart">
                     Your Cart is Empty!
                 </h2>
 
             ) : (
 
-                // If cart contains products, display the order summary
-                <div className="order-summary">
+                <>
 
-                    {/* Order summary heading */}
-                    <h2>Order Summary</h2>
+                    {/* CHECK LOGIN STATUS */}
+                    {!isLoggedIn ? (
 
-                    {/* Displays the total number of products */}
-                    <h3>
-                        Total Items: {totalItems}
-                    </h3>
+                        <div className="login-required">
 
-                    {/* Displays the final price of all products */}
-                    <h1>
-                        Total Price: ₹{totalPrice}
-                    </h1>
+                            <h2>🔒 Login Required!</h2>
 
-                </div>
+                            <h3>
+                                Please Login to Place Your Order.
+                            </h3>
+
+                            <p>
+                                Login to view your order summary,
+                                scan the payment QR code and checkout.
+                            </p>
+
+                            {/* LOGIN LINK */}
+                            <Link to="/login" className="login-cart-btn">
+                                Login Now
+                            </Link>
+                        </div>
+
+                    ) : (
+
+                        <>
+
+                            {/* PAYMENT QR CODE - ONLY AFTER LOGIN */}
+                            <div className="payment-section">
+
+                                <h2>Scan & Pay 📱</h2>
+
+                                <QRCode
+                                    value={`upi://pay?pa=9010929510@ybl&pn=LahariStore&am=${totalAmount.toFixed(2)}&cu=INR`}
+                                />
+
+                            </div>
+
+
+                            {/* ORDER SUMMARY - ONLY AFTER LOGIN */}
+                            <div className="order-summary">
+
+                                <h2>Order Summary</h2>
+
+                                <h3>
+                                    Total Items: {totalItems}
+                                </h3>
+
+                                <h3>
+                                    Subtotal: ₹{totalPrice.toFixed(2)}
+                                </h3>
+
+                                <h3>
+                                    Tax (20%): ₹{Tax.toFixed(2)}
+                                </h3>
+
+                                <h3>
+                                    Platform Fee (10%): ₹{platformfee.toFixed(2)}
+                                </h3>
+
+                                <h6>
+                                    Including all additional charges
+                                </h6>
+
+                                <h1>
+                                    Total Price: ₹{totalAmount.toFixed(2)}
+                                </h1>
+
+                            </div>
+
+
+                            {/* EMAIL INPUT - ONLY AFTER LOGIN */}
+                            <div className="email-section">
+
+                                <label>
+                                    📧 Enter your Gmail to receive order confirmation
+                                </label>
+
+                                <input
+                                    type="email"
+                                    value={customerEmail}
+                                    onChange={(e) =>
+                                        setCustomerEmail(e.target.value)
+                                    }
+                                    placeholder="you@example.com"
+                                />
+
+                            </div>
+
+
+                            {/* CHECKOUT BUTTON */}
+                            <button onClick={handleCheckout}>
+                                Checkout
+                            </button>
+
+                        </>
+
+                    )}
+
+                </>
 
             )}
 
         </div>
+
     );
 }
 
-// Exports Cart component so it can be used in other components
+// Export Cart component
 export default Cart;
